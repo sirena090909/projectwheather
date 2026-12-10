@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Прогноз погоды</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@300;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="clear-day">
+  <div class="app">
+    <form id="searchForm" class="search" autocomplete="off">
+      <input id="cityInput" placeholder="Город, например Bishkek" aria-label="Название города" />
+      <button id="searchBtn" type="submit">Найти</button>
+    </form>
+
+    <div id="favorites" class="favs hidden">
+      <span class="favs-title">Избранные города</span>
+      <div id="favList" class="chips"></div>
+    </div>
+
+    <div id="loader" class="notice hidden">Загрузка…</div>
+    <div id="error" class="notice error hidden" role="alert"></div>
+
+    <main id="result" class="hidden">
+      <section class="hero">
+        <div class="hero-head">
+          <h1 id="cityName"></h1>
+          <button id="favBtn" class="fav-btn" type="button" aria-pressed="false">☆ В избранное</button>
+        </div>
+        <div class="hero-main">
+          <span id="temperature" class="temp"></span>
+          <span id="weatherEmoji" class="big-emoji" aria-hidden="true"></span>
+        </div>
+        <p id="weatherText" class="desc"></p>
+
+        <dl class="stats">
+          <div><dt>Ощущается</dt><dd><span id="feels"></span></dd></div>
+          <div><dt>Ветер</dt><dd><span id="wind"></span> м/с</dd></div>
+          <div><dt>Влажность</dt><dd><span id="humidity"></span>%</dd></div>
+          <div><dt>Часовой пояс</dt><dd id="timezone"></dd></div>
+        </dl>
+        <p class="updated">Обновлено: <span id="updated"></span></p>
+      </section>
+
+      <section class="wear">
+        <h2>Что надеть сегодня</h2>
+        <p id="wearMain" class="wear-main"></p>
+        <ul id="wearTags" class="tags"></ul>
+      </section>
+
+      <section>
+        <h2>Прогноз на 5 дней</h2>
+        <div id="forecast" class="forecast"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footnote">
+    Данные: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>, ключ не нужен
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
